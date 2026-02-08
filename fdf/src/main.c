@@ -6,7 +6,7 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 07:42:07 by mmubina           #+#    #+#             */
-/*   Updated: 2026/01/19 20:47:03 by mmubina          ###   ########.fr       */
+/*   Updated: 2026/02/09 00:21:17 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,8 @@ static void	calc_camera_zoom(t_fdf *fdf)
 	if (fdf->cam.zoom < 1)
 		fdf->cam.zoom = 1;
 	if (z_range > (fdf->map.width + fdf->map.height))
-		fdf->cam.z_scale = (float)(fdf->map.width + fdf->map.height)
-			/ (z_range * 1.5);
+		fdf->cam.z_scale = (float)(fdf->map.width + fdf->map.height) / (z_range
+				* 1.5);
 	else
 		fdf->cam.z_scale = 1.0;
 }
@@ -51,7 +51,9 @@ static int	setup_mlx(t_fdf *fdf)
 {
 	fdf->mlx = mlx_init(WIN_WIDTH, WIN_HEIGHT, "FdF - mmubina", true);
 	if (!fdf->mlx)
+	{
 		return (0);
+	}
 	fdf->img = mlx_new_image(fdf->mlx, WIN_WIDTH, WIN_HEIGHT);
 	if (!fdf->img)
 	{
@@ -66,7 +68,9 @@ static int	setup_fdf(t_fdf *fdf, const char *filename)
 	ft_memset(fdf, 0, sizeof(t_fdf));
 	fdf->map = parse_map(filename);
 	if (!fdf->map.points)
+	{
 		return (0);
+	}
 	init_z_minmax(&fdf->map);
 	return (1);
 }

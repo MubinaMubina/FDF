@@ -6,19 +6,19 @@
 #    By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/04 07:39:24 by mmubina           #+#    #+#              #
-#    Updated: 2026/01/14 15:54:02 by mmubina          ###   ########.fr        #
+#    Updated: 2026/02/09 00:17:14 by mmubina          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME        = fdf
-CC          = cc
-CFLAGS      = -Wall -Wextra -Werror
-LIB_DIR     = lib
-MLX42_DIR   = $(LIB_DIR)/MLX42
-MLX42_LIB   = $(MLX42_DIR)/build/libmlx42.a
+NAME = fdf
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+LIB_DIR = lib
+MLX42_DIR = $(LIB_DIR)/MLX42
+MLX42_LIB = $(MLX42_DIR)/build/libmlx42.a
 
 # List of source files based on your directory structure
-SRCS        = src/main.c src/parser.c src/parser_utils.c src/draw.c \
+SRCS = src/main.c src/parser.c src/parser_utils.c src/draw.c \
               src/draw_utils.c src/transform.c src/events.c src/resize.c \
               src/get_next_line.c src/get_next_line_utils.c \
               src/mini_libft/ft_split.c src/mini_libft/functions.c \
@@ -27,10 +27,10 @@ SRCS        = src/main.c src/parser.c src/parser_utils.c src/draw.c \
 OBJS        = $(SRCS:.c=.o)
 
 # Include paths for headers
-HEADERS     = -I./include -I$(MLX42_DIR)/include/MLX42
+HEADERS = -I./include -I$(MLX42_DIR)/include/MLX42
 
 # Linker flags
-LDFLAGS     = -L$(MLX42_DIR)/build -lmlx42 -lglfw -lGL -lX11 -lXext -lm -pthread
+LDFLAGS = -L$(MLX42_DIR)/build -lmlx42 -lglfw -lGL -lX11 -lXext -lm -pthread
 
 .PHONY: all clean fclean re mlx42
 
@@ -48,8 +48,11 @@ $(MLX42_LIB):
 		mkdir -p $(LIB_DIR); \
 		git clone https://github.com/codam-coding-college/MLX42.git $(MLX42_DIR); \
 	fi
-	@cmake -B $(MLX42_DIR)/build -S $(MLX42_DIR)
-	@make -C $(MLX42_DIR)/build -j4
+	@if [ ! -f "$(MLX42_LIB)" ]; then \
+		cmake -B $(MLX42_DIR)/build -S $(MLX42_DIR); \
+		make -C $(MLX42_DIR)/build -j4; \
+	fi
+	@echo "MLX42 library is ready!"
 
 # 4. Rule to compile your .c files into .o files
 # Added the @ symbol to match the clean output you wanted

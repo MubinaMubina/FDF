@@ -6,7 +6,7 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 07:44:20 by mmubina           #+#    #+#             */
-/*   Updated: 2026/01/18 23:59:43 by mmubina          ###   ########.fr       */
+/*   Updated: 2026/02/09 00:16:38 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,14 +90,19 @@ int	is_valid_number(const char *str)
 	if (!str || !*str)
 		return (0);
 	i = 0;
-	while (str[i] == ' ' || str[i] == '\t')
+	while (str[i] == ' ' || str[i] == '\t' || str[i] == '\n' || str[i] == '\r')
 		i++;
+	if (!str[i])
+		return (1);
 	if (str[i] == '-' || str[i] == '+')
 		i++;
 	if (!str[i] || !(str[i] >= '0' && str[i] <= '9'))
 		return (0);
 	while (str[i] >= '0' && str[i] <= '9')
 		i++;
+	i = skip_hex_color(str, i);
+	if (i < 0)
+		return (0);
 	while (str[i] == ' ' || str[i] == '\t' || str[i] == '\n' || str[i] == '\r')
 		i++;
 	return (str[i] == '\0');

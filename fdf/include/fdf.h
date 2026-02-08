@@ -6,7 +6,7 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 18:21:13 by mmubina           #+#    #+#             */
-/*   Updated: 2026/01/14 19:18:23 by mmubina          ###   ########.fr       */
+/*   Updated: 2026/02/09 00:18:29 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,8 @@ void			free_split_safe(char **split);
 int				open_and_allocate(const char *filename, t_map *map);
 int				read_map_lines(int fd, t_map *map);
 t_map			parse_map(const char *filename);
-
+int				skip_hex_color(const char *str, int i);
+int				is_hexdigit(char c);
 /* draw functions */
 void			draw_map(t_fdf *fdf);
 void			draw_line(t_fdf *fdf, t_point p1, t_point p2);
