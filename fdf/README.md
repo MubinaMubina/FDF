@@ -1,10 +1,8 @@
-*This project has been created as part of the 42 curriculum by mmubina.*
-
 # FDF (Fil de Fer / Wireframe)
 
 ## Description
 
-FDF is a 42 School project that renders 3D wireframe models from height map files. The name "Fil de Fer" is French for "wireframe." The program reads a map file containing elevation data and displays it as an interactive 3D wireframe visualization using the MLX42 graphics library.
+FDF is a project that renders 3D wireframe models from height map files. The name "Fil de Fer" is French for "wireframe." The program reads a map file containing elevation data and displays it as an interactive 3D wireframe visualization using the MLX42 graphics library.
 
 ---
 
